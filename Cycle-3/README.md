@@ -1,65 +1,52 @@
 
 # Cycle 3 – Microsoft Fabric Data Engineering
 
+**Program:** Celebal Technologies CEI 2026  
+**Author:** Harshita Aggarwal
+
 ## Project Overview
-This project demonstrates an end-to-end data engineering pipeline using Microsoft Fabric, PySpark and Lakehouse architecture. The project implements the Medallion Architecture (Bronze, Silver and Gold) to ingest, clean, transform and organize Contoso retail data.
+Implemented a Contoso Retail data engineering project using Microsoft Fabric and the Medallion Architecture (Bronze → Silver → Gold).
 
 ## Technologies Used
-- Microsoft Fabric
-- Fabric Lakehouse
-- PySpark (Python)
+- Microsoft Fabric, OneLake and Lakehouse
 - Data Factory Pipelines
-- Delta Tables
-- SQL
-- Medallion Architecture
+- PySpark and Delta Lake
+- Fabric Warehouse and T-SQL
 
-## Architecture
+## Implementation
 
-Contoso CSV Files → Bronze Layer → Silver Layer → Gold Layer → Analytics
+**Bronze Layer:** Ingested seven Contoso CSV datasets using Data Factory.
 
-## 1. Bronze Layer – Raw Data Ingestion
-- Ingested Contoso retail CSV files into Microsoft Fabric Lakehouse.
-- Created seven Bronze tables.
-- Loaded FactOnlineSales and six dimension datasets.
-- Verified successful ingestion and record counts.
+**Silver Layer:** Cleaned, standardized and validated data using PySpark notebooks.
 
-## 2. Silver Layer – Data Transformation
-- Used PySpark notebooks for data cleaning and transformation.
-- Processed fact and dimension tables.
-- Performed null-value and duplicate-key validation.
-- Created seven Silver tables.
+**Gold Layer:** Created seven fact and dimension tables in Fabric Warehouse using T-SQL.
 
-## 3. Gold Layer – Business-Ready Data
-- Created six Gold dimension tables:
-  - gold_dimproduct
-  - gold_dimcustomer
-  - gold_dimdate
-  - gold_dimstore
-  - gold_dimpromotion
-  - gold_dimcurrency
-- Created gold_factonlinesales.
-- Verified row counts and key availability.
+## Dataset Summary
 
-## 4. Pipeline Automation
-- Created PL_Contoso_Bronze_Ingestion.
-- Configured daily scheduling at 10:00 AM IST.
-- Configured failure email notifications.
-- Verified successful execution of all seven ingestion activities.
+| Layer | Tables | Records |
+|---|---:|---:|
+| Bronze | 7 | 100,000 fact rows |
+| Silver | 7 | 100,000 fact rows |
+| Gold Warehouse | 7 | 100,000 fact rows |
 
-## Dataset
-Contoso Retail Dataset:
-- FactOnlineSales: 100,000 records
-- DimProduct: 2,517 records
-- DimCustomer: 18,869 records
-- DimDate: 2,556 records
-- DimStore: 306 records
-- DimPromotion: 28 records
-- DimCurrency: 28 records
+The six dimension tables contain 24,304 records in total.
 
-## Project Outcome
-Successfully implemented a Bronze-to-Silver-to-Gold data engineering workflow using Microsoft Fabric and PySpark, with automated ingestion scheduling and failure notifications.
+## Pipeline and Scheduling
+- Pipeline: `PL_Contoso_Bronze_Ingestion`
+- Daily schedule: 10:00 AM IST
+- Failure notifications: Configured
+- Seven Bronze Copy activities: Successfully executed.
 
-## Author
-Harshita Aggarwal
+**Execution limitation:** The integrated Notebook activity encountered Fabric Spark capacity error HTTP 430 (`TooManyRequestsForCapacity`). The tables were created and verified separately, but successful automated end-to-end execution remains pending.
 
-Microsoft Fabric Data Engineering Internship – CEI 2026
+## Deliverables
+- PySpark transformation notebook
+- Gold Warehouse SQL queries
+- Verified fact and dimension tables
+- Architecture diagram
+- Project report and execution screenshots
+
+## Conclusion
+The Bronze, Silver and Gold layers were implemented using Microsoft Fabric. Warehouse tables and row counts were verified. The remaining pipeline automation limitation is documented transparently.
+
+**Project:** Cycle 3 – Microsoft Fabric Data Engineering
